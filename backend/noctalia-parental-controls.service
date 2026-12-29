@@ -1,0 +1,26 @@
+[Unit]
+Description=Noctalia parental schedule and daily limit monitor
+After=systemd-logind.service
+Wants=systemd-logind.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I -B /usr/lib/noctalia-parental-controls/monitor.py
+Restart=on-failure
+RestartSec=5
+StateDirectory=noctalia-parental-controls
+StateDirectoryMode=0700
+RuntimeDirectory=noctalia-parental-controls
+RuntimeDirectoryMode=0711
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_CHOWN
+
+[Install]
+WantedBy=multi-user.target

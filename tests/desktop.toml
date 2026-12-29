@@ -1,0 +1,18 @@
+[shell]
+setup_wizard_enabled = false
+telemetry_enabled = false
+
+[plugins]
+enabled = ["lbssousa/parental-controls"]
+auto_update = "none"
+
+[[plugins.source]]
+name = "family"
+kind = "path"
+location = "@PLUGINS@"
+enabled = true
+
+[bar.default]
+start = ["lbssousa/parental-controls:status"]
+center = ["clock"]
+end = []

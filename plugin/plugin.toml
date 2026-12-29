@@ -1,0 +1,31 @@
+id = "lbssousa/parental-controls"
+name = "Parental Controls"
+version = "0.2.0"
+plugin_api = 48
+author = "noctalia-parental-controls contributors"
+license = "MIT"
+icon = "shield"
+description = "View the weekly family schedule for the current account."
+dependencies = ["id"]
+tags = ["system", "bar", "panel", "service"]
+
+[[service]]
+id = "monitor"
+entry = "service.luau"
+
+[[widget]]
+id = "status"
+entry = "widget.luau"
+
+[[widget.setting]]
+key = "discreet"
+type = "bool"
+label_key = "discreet"
+default = false
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = 350
+placement = "attached"

@@ -1,0 +1,8 @@
+/result
+/result-*
+/src/
+/pkg/
+*.pkg.tar.*
+__pycache__/
+*.py[cod]
+/tests/schedule.png
