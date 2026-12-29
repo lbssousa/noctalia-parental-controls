@@ -19,7 +19,7 @@
   "sun": "Sunday",
   "today": "today",
   "none": "No hours",
-  "help": "This schedule is informational. It does not block use or track activity. Talk to your guardian about changes.",
+  "help": "This schedule is informational. It does not block use. Talk to your guardian about changes.",
   "balance": "Daily balance",
   "unknown": "Unavailable",
   "exhausted": "Time used up",
@@ -27,5 +27,9 @@
   "observed": "Service recently checked this account",
   "requested": "Screen lock requested",
   "lockHelp": "A lock request depends on your desktop. Talk to your guardian about changes.",
-  "quotaHelp": "The service counts unlocked screen time locally and can request a screen lock."
+  "quotaHelp": "The service can request a screen lock. Locking depends on your desktop.",
+  "localData": "Local data collection",
+  "pluginHistory": "The plugin keeps no activity history.",
+  "usageMeasured": "The service measures unlocked screen time and saves the date and daily total on this device.",
+  "usageUnknown": "The plugin could not confirm whether the service is measuring screen time."
 }

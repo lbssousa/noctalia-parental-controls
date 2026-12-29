@@ -34,3 +34,10 @@ A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínima
 - P3 · Monitor local opcional com solicitações de bloqueio e cota diária. A administração é declarativa. A interface gráfica administrativa e a confirmação do bloqueio real permanecem pendentes.
 - Revisão independente da versão 0.2 aprovada na segunda rodada. Resolvidos os três achados sobre falhas parciais entre sessões, continuidade do monitor no teste de reinício e metadados do PKGBUILD. Nenhum item retirado ou encaminhado à arbitragem.
 - Sete testes Python, simulações em Lua 5.2, 5.4 e 5.5, lint Noctalia, validação da configuração de ensaio, funções do PKGBUILD em diretório temporário e avaliação Nix sem build passaram. Os testes simulados não demonstram que a tela foi bloqueada pelo compositor.
+
+## Transparência no painel · A7 parcial
+
+- Sobre 9c65d6d, o painel passou a explicar em português e inglês que o plugin não mantém histórico de atividades. A confirmação de medição local depende de saldo válido, inclusive zero. [Limites da informação exibida](SERVICE.md).
+- Primeira revisão independente aprovada sem achados, retiradas ou divergências. Aceite humano pendente.
+- Passaram as simulações em Lua 5.2.4, 5.4.9 e 5.5.1, sete testes Python, lint Noctalia 5.8.0 e conferência das chaves de tradução. A revisão também simulou amostras de 20 e 21 segundos, cota divergente e suspensão em cópia descartável.
+- Pendentes os ensaios gráficos em VM com teclado e escala de 200%. O contrato atual não informa se há histórico opcional ligado ou desligado.

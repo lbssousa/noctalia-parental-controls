@@ -52,6 +52,12 @@ O único estado persistente de consumo é /var/lib/noctalia-parental-controls/UI
 
 O painel lê somente o instantâneo da própria conta em /run/noctalia-parental-controls/UID.json. A cópia é substituída atomicamente com modo 0400 e titular correspondente à conta. É destinada apenas à exibição e nunca usada pelo monitor para tomar decisões. O contrato contém version 1, observedAt em segundos Unix, date local AAAA-MM-DD, requested booleano e, quando há cota, dailyMinutes e remainingSeconds. O painel só apresenta saldo válido para a data e cota atuais com amostra de até 20 segundos na consulta. O aviso de solicitação de bloqueio é distinto da confirmação de aplicação. O serviço não implementa desbloqueio ou privilégios administrativos no painel.
 
+### Coleta local no painel · A7 parcial
+
+Em todos os estados, inclusive durante o carregamento e após falhas, uma seção separada informa que o plugin não guarda histórico de atividades. O painel usa o mesmo saldo validado da cota para indicar que o serviço mede tempo de tela desbloqueada e salva localmente a data e o total diário. Saldo zero também confirma a medição. O monitor grava esse registro antes de publicar o saldo.
+
+Sem saldo válido, a medição fica sem confirmação. Uma política sem cota não solicita nova medição, mas também não comprova que registros anteriores tenham sido apagados. A supervisão e os pedidos de bloqueio por si só não confirmam coleta. O contrato atual não informa se outros sistemas mantêm histórico nem o que o responsável pode consultar. Os casos de histórico opcional ligado e desligado de A7 continuam pendentes.
+
 ## Verificação
 
 Execute `python3 -B -m unittest discover -s tests` e `lua tests/test.lua` na raiz. Os testes simulam logind, tempo e arquivos em diretório temporário. Para validação real use VMs descartáveis em ambas as distribuições. Compare duas contas, uma sem aplicação de regras. Observe o limite da janela, esgotamento de cota, suspensão, troca de dia, reinício do shell e preservação de documentos. Registre separadamente pedido do monitor, resposta do bloqueador e estado informado pelo logind. Não use dados pessoais.

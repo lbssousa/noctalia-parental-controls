@@ -31,6 +31,9 @@ local function render(status)
             line(tr("help"))
         end
     end
+    line(tr("localData"), true)
+    line(tr("pluginHistory"))
+    line(tr(status.remainingSeconds ~= nil and "usageMeasured" or "usageUnknown"))
     table.insert(rows, ui.button({ text = tr("refresh"), onClick = "refresh", glyph = "refresh" }))
     panel.render(ui.scroll({ flexGrow = 1, gap = 10, padding = 12 }, rows))
 end

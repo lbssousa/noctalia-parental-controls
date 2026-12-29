@@ -159,3 +159,47 @@ snapshot.observedAt, snapshot.date = now, "2000-01-01"
 assert(not remaining(600).remainingSeconds)
 raw.enforce = false
 assert(remaining(600).state == "incompatible")
+
+-- A7: the panel distinguishes plugin history from measured daily usage.
+pending, watchers, shared, rows = {}, {}, {}, nil
+dofile("plugin/panel.luau")
+onOpen()
+local function checkCollection(expected)
+    assert(rows[#rows - 3].text == "localData")
+    assert(rows[#rows - 2].text == "pluginHistory")
+    assert(rows[#rows - 1].text == expected)
+    assert(rows[#rows].onClick == "refresh")
+    for i = 1, #rows - 4 do
+        assert(rows[i].text ~= "usageMeasured" and rows[i].text ~= "usageUnknown")
+    end
+end
+checkCollection("usageUnknown")
+assert(rows[2].text == "loading")
+
+local function show(status, expected)
+    noctalia.state.set("status", status)
+    assert(rows[2].text == model.summary(status, tr))
+    checkCollection(expected)
+end
+raw.enforce = true
+snapshot.date = os.date("%Y-%m-%d", now)
+show(remaining(600), "usageMeasured")
+show({state = "loading"}, "usageUnknown")
+snapshot.requested = true
+show(remaining(0), "usageMeasured")
+show(remaining(nil), "usageUnknown")
+show(remaining(3601), "usageUnknown")
+snapshot.observedAt = now - 21
+show(remaining(600), "usageUnknown")
+snapshot.observedAt = now
+show(remaining(600), "usageMeasured")
+show({state = "unavailable"}, "usageUnknown")
+show(model.evaluate(raw, clock), "usageUnknown")
+show(model.evaluate({}), "usageUnknown")
+show(model.evaluate({version = 1, supervised = false}), "usageUnknown")
+raw.dailyMinutes, snapshot.dailyMinutes = nil, nil
+show(remaining(nil), "usageUnknown")
+raw.enforce = false
+show(model.evaluate(raw, clock), "usageUnknown")
+onClose()
+print("A7 local data collection panel simulations passed")

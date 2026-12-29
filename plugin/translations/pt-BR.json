@@ -19,7 +19,7 @@
   "sun": "Domingo",
   "today": "hoje",
   "none": "Sem horário",
-  "help": "Esta agenda é informativa. Ela não bloqueia o uso nem registra atividades. Converse com seu responsável sobre mudanças.",
+  "help": "Esta agenda é informativa. Ela não bloqueia o uso. Converse com seu responsável sobre mudanças.",
   "balance": "Saldo diário",
   "unknown": "Indisponível",
   "exhausted": "Tempo esgotado",
@@ -27,5 +27,9 @@
   "observed": "O serviço verificou esta conta recentemente",
   "requested": "Bloqueio de tela solicitado",
   "lockHelp": "O bloqueio depende do ambiente gráfico. Converse com seu responsável sobre mudanças.",
-  "quotaHelp": "O serviço soma o tempo de tela desbloqueada neste computador e pode solicitar o bloqueio."
+  "quotaHelp": "O serviço pode pedir o bloqueio da tela. O bloqueio depende do ambiente gráfico.",
+  "localData": "Coleta local de dados",
+  "pluginHistory": "O plugin não guarda histórico de atividades.",
+  "usageMeasured": "O serviço mede o tempo de tela desbloqueada e salva a data e o total diário neste computador.",
+  "usageUnknown": "O plugin não pôde confirmar se o serviço está medindo o tempo de tela."
 }
