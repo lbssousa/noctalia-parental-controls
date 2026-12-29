@@ -61,6 +61,10 @@ Para abrir o painel pelo teclado, associe o comando abaixo a uma tecla de atalho
 noctalia msg panel-toggle lbssousa/parental-controls:panel
 ~~~
 
+No Sway, por exemplo, use `bindsym F8 exec noctalia msg panel-toggle lbssousa/parental-controls:panel` se a tecla estiver livre. Com o painel aberto, **Tab** alterna entre os dois botões. O rótulo **Enter** identifica o botão em foco. Pressione **Enter** para ativá-lo e **Esc** para fechar o painel.
+
+**Avisos** mostra as informações sobre o serviço e a coleta local. **Agenda** volta à semana. **Atualizar** solicita uma nova consulta e volta à agenda.
+
 ## Validação local
 
 ~~~sh
@@ -73,7 +77,7 @@ nix build
 
 Consulte o [roteiro KVM](docs/KVM.md) para verificar o host e preparar VMs descartáveis NixOS e Arch Linux.
 
-Para executar o ensaio gráfico de NixOS, use `nix build .#vm-test` em um host com virtualização. Ele inicia uma VM com Sway, Noctalia e o serviço, abre o painel de uma conta fictícia e procura o dia da semana por OCR. A política da VM é apenas informativa.
+Para executar o ensaio gráfico de NixOS, use `nix build .#vm-test` em um host com virtualização. Ele inicia uma VM com Sway, Noctalia e o serviço, usa o teclado para navegar no painel de uma conta fictícia e verifica a agenda e os avisos por OCR em inglês e português brasileiro a 200%. A política da VM é apenas informativa.
 
 Em VM Arch descartável, use a instalação e a política de exemplo acima. Em uma sessão Wayland em inglês com suporte a grim, sem outra instância de Noctalia e com Tesseract em inglês, execute `tests/arch-session.sh` como UID 1000. O teste gera uma captura local em tests/schedule.png. Use somente dados sintéticos.
 

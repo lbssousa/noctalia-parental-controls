@@ -14,12 +14,19 @@ sed "s|@PLUGINS@|$root|" desktop.toml > "$config/noctalia/config.toml"
 noctalia &
 shell_pid=$!
 trap 'kill "$shell_pid" 2>/dev/null || true; rm -rf -- "$config"' EXIT
-for _ in {1..60}; do
+for _ in {1..180}; do
     kill -0 "$shell_pid"
     if noctalia msg theme-mode-get >/dev/null 2>&1; then break; fi
     sleep 1
 done
 noctalia msg panel-toggle lbssousa/parental-controls:panel
-sleep 2
-grim schedule.png
-tesseract schedule.png stdout -l eng | grep -i Monday
+for _ in {1..30}; do
+    sleep 2
+    kill -0 "$shell_pid"
+    grim schedule.png
+    if tesseract schedule.png stdout -l eng | grep -i Monday; then
+        exit 0
+    fi
+done
+echo 'Monday não encontrado no painel.' >&2
+exit 1

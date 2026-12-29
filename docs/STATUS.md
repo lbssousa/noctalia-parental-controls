@@ -13,9 +13,9 @@
 |---|---|---|
 | P0 | [Contrato e compatibilidade](COMPATIBILITY.md) | Esquema de agenda local v1 definido para o protótipo |
 | P1 | Widget, painel, agenda semanal, testes sintéticos | Aprovado em segunda revisão independente, aceite humano pendente |
-| P2 | Integração gráfica em VMs NixOS e Arch Linux | Ensaio NixOS aprovado em x86_64, boot Arch validado e sessão Arch pendente |
+| P2 | Integração gráfica em VMs NixOS e Arch Linux | Agenda validada no Sway em VMs x86_64 de ambas as distribuições, com Arch live em chroot |
 | P3 | Administração própria, aplicação de horários e medição de cota fora do shell | Implementação experimental |
-| P4 | Flake NixOS e PKGBUILD Arch Linux | Build Nix x86_64 concluído, makepkg em Arch limpo pendente |
+| P4 | Flake NixOS e PKGBUILD Arch Linux | Build Nix e makepkg em chroot Arch limpo concluídos em x86_64 |
 | P5 | Aplicativos, filtro de rede e gestão de histórico opcional | Planejada |
 
 A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínimas permanecem provisórios. A política por UID e a granularidade de uma janela por dia são escolhas da implementação experimental, sujeitas ao aceite humano.
@@ -55,4 +55,24 @@ A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínima
 - Segunda revisão aprovada, sem achados retirados ou arbitragem. Aceite humano pendente. [Roteiro e requisitos](KVM.md).
 - O host x86_64 expõe KVM API 12 fora da sandbox. A criação de VM passou. Nix flake check passou no host e na avaliação sem build das duas arquiteturas.
 - NixOS em KVM, A4 parcial aprovado. Após corrigir o ambiente do IPC e habilitar Tesseract, o OCR encontrou Monday antes e depois do reinício do Noctalia 5.8.0. O monitor manteve o PID. A agenda é informativa e o teste não comprova bloqueio. A primeira leitura levou 74 dos 90 segundos disponíveis.
-- Arch Linux 2026.12.01 com SHA-256 conferido, QEMU 11.1.2 e KVM ativo. Boot até o console de instalação confirmado. Em ensaio separado com disco vazio, a mídia do projeto foi montada pelo QEMU para leitura e o SHA-256 da base permaneceu intacto. Faltam instalar a base Arch, executar makepkg em chroot limpo e validar a sessão gráfica.
+- Arch Linux 2026.12.01 com SHA-256 conferido, QEMU 11.1.2 e KVM ativo. Boot até o console de instalação confirmado. Em ensaio separado com disco vazio, a mídia do projeto foi montada pelo QEMU para leitura e o SHA-256 da base permaneceu intacto. A automação abaixo cobre a compilação e a sessão gráfica na mídia live.
+
+## Automação do ensaio Arch em KVM
+
+- Desenvolvimento iniciado sobre 53923fd para testar o PKGBUILD em chroot limpo e abrir o painel na VM descartável.
+- Primeiras execuções confirmaram makepkg e instalação. Após falhas de download e ausência de cmp, o roteiro passou a compartilhar índices e cache entre as duas instalações e a incluir diffutils.
+- Primeira revisão apontou a origem do exemplo usado pelo teste e a descrição do tempo limite do QEMU.
+- Terceira execução aprovada com OCR. Exemplo empacotado e escopo do tempo limite corrigidos para segunda revisão e novo ensaio.
+- Segunda revisão aprovada, sem itens retirados ou encaminhados à arbitragem. Aceite humano pendente. [Ensaio automático](KVM.md#ensaio-automático).
+- Quarta execução de `tests/kvm.sh arch-auto` em KVM x86_64 com ISO Arch 2026.12.01. O makepkg gerou 0.2.0-1 em chroot limpo, com simulações Lua e sete testes Python aprovados. Outro chroot instalou o pacote, validou o exemplo empacotado contra a mídia e passou no lint. O OCR leu Monday e a janela esperada de 08:00 a 20:00. Ambos os marcadores de sucesso presentes e saída zero.
+- Noctalia 5.8.0-1, Python 3.14.10-1, Sway 1:1.12-4 e Tesseract 5.5.6-1. Ao sair do Sway após o OCR persistiu o aviso de IPC sem resposta. O ensaio em Arch live não verifica login em sistema instalado, reinício do shell, bloqueio real ou escala de 200%.
+- ShellCheck, sintaxe Bash, nix flake check e avaliação sem build nas duas arquiteturas passaram.
+
+## Acessibilidade do painel · A8
+
+- Ensaio de teclado, idiomas e escala de 200% iniciado sobre a árvore com a automação Arch.
+- Desenvolvimento do painel e ensaio com 12 capturas a 200% concluídos. Revisão independente iniciada.
+- A revisão independente aprovou a primeira rodada sem achados, retiradas ou arbitragem. Nos testes simulados, a alternância entre Agenda e Avisos preservou foco e estado da coleta, inclusive com cota e falhas. Aceite humano pendente.
+- Em NixOS x86_64, Sway com 1280 × 800 e escala 2, Noctalia 5.8.0 e conta fictícia, F8, Enter, Tab, Enter, Esc e F8 abriram o painel, exibiram os avisos, moveram o foco, voltaram à agenda, fecharam e reabriram o painel. As 12 capturas mostram os textos completos nas duas línguas. O OCR identificou trechos da agenda e dos avisos. Alguns acentos foram conferidos visualmente. O PID do monitor permaneceu igual após o reinício do shell.
+- O ensaio gráfico usa agenda informativa sem medição confirmada. Não cobre avisos de cota ou bloqueio, leitores de tela, fontes personalizadas ou outras resoluções. O [roteiro KVM](KVM.md) descreve a cobertura. Arch em KVM repetiu o build, a instalação e a leitura da agenda em inglês com o painel atualizado, com o mesmo aviso no encerramento do Sway. Teclado e escala no Arch continuam pendentes.
+- Passaram as simulações em Lua 5.2.4, 5.4.9 e 5.5.1, os sete testes Python, lint Noctalia, paridade das 36 chaves de tradução, nix flake check, avaliação sem build nas duas arquiteturas e nix build .#vm-test em x86_64.

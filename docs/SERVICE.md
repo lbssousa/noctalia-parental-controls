@@ -54,7 +54,7 @@ O painel lê somente o instantâneo da própria conta em /run/noctalia-parental-
 
 ### Coleta local no painel · A7 parcial
 
-Em todos os estados, inclusive durante o carregamento e após falhas, uma seção separada informa que o plugin não guarda histórico de atividades. O painel usa o mesmo saldo validado da cota para indicar que o serviço mede tempo de tela desbloqueada e salva localmente a data e o total diário. Saldo zero também confirma a medição. O monitor grava esse registro antes de publicar o saldo.
+Em todos os estados, inclusive durante o carregamento e após falhas, a seção **Avisos** informa que o plugin não guarda histórico de atividades. O painel usa o mesmo saldo validado da cota para indicar que o serviço mede tempo de tela desbloqueada e salva localmente a data e o total diário. Saldo zero também confirma a medição. O monitor grava esse registro antes de publicar o saldo.
 
 Sem saldo válido, a medição fica sem confirmação. Uma política sem cota não solicita nova medição, mas também não comprova que registros anteriores tenham sido apagados. A supervisão e os pedidos de bloqueio por si só não confirmam coleta. O contrato atual não informa se outros sistemas mantêm histórico nem o que o responsável pode consultar. Os casos de histórico opcional ligado e desligado de A7 continuam pendentes.
 

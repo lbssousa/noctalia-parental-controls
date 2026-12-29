@@ -29,3 +29,5 @@ entry = "panel.luau"
 width = 360
 height = 350
 placement = "attached"
+keyboard_focus = "exclusive"
+capture_keys = ["tab", "shift+tab", "return", "space"]

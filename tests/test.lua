@@ -93,11 +93,13 @@ local policies = {
 noctalia.json.decode = function(text) return policies[text] end
 local originalDate = os.date
 os.date = function() return { wday = 2, hour = 12, min = 0 } end
-local rows
-panel = { render = function(children) rows = children end }
+local rows, buttons
+panel = { render = function(children) rows, buttons = children[1], children[2] end }
 ui = {
     label = function(props) return props end,
     button = function(props) return props end,
+    row = function(_, children) return children end,
+    column = function(_, children) return children end,
     scroll = function(_, children) return children end,
 }
 
@@ -114,6 +116,7 @@ local function checkSession(uid, monday, summary, saturday)
     assert(rows[2].text == summary)
     assert(rows[3].text == "mon (today) · " .. monday)
     assert(rows[8].text == "sat · " .. saturday)
+    assert(rows[#rows].text == "informational")
     onClose()
 
     local discreet, text, glyph, tooltip = false
@@ -164,12 +167,13 @@ assert(remaining(600).state == "incompatible")
 pending, watchers, shared, rows = {}, {}, {}, nil
 dofile("plugin/panel.luau")
 onOpen()
+onKey("return", true)
 local function checkCollection(expected)
-    assert(rows[#rows - 3].text == "localData")
-    assert(rows[#rows - 2].text == "pluginHistory")
-    assert(rows[#rows - 1].text == expected)
-    assert(rows[#rows].onClick == "refresh")
-    for i = 1, #rows - 4 do
+    assert(rows[#rows - 2].text == "localData")
+    assert(rows[#rows - 1].text == "pluginHistory")
+    assert(rows[#rows].text == expected)
+    assert(buttons[2].onClick == "refresh")
+    for i = 1, #rows - 3 do
         assert(rows[i].text ~= "usageMeasured" and rows[i].text ~= "usageUnknown")
     end
 end
@@ -203,3 +207,37 @@ raw.enforce = false
 show(model.evaluate(raw, clock), "usageUnknown")
 onClose()
 print("A7 local data collection panel simulations passed")
+
+-- A8: focus follows the label, survives service updates and resets on open.
+local requests = 0
+noctalia.state.watch("refresh", function() requests = requests + 1 end)
+onOpen()
+assert(requests == 1)
+assert(buttons[1].onClick == "toggleNotices" and buttons[1].text == "Enter · notices")
+onKey("space", true)
+checkCollection("usageUnknown")
+assert(buttons[1].text == "Enter · schedule")
+onKey("tab", true)
+onKey("tab", false)
+onKey("tab", true, true)
+show(remaining(nil), "usageUnknown")
+assert(buttons[1].text == "schedule" and buttons[2].text == "Enter · refresh")
+onKey("shift+tab", true)
+assert(buttons[1].text == "Enter · schedule")
+onKey("tab", true)
+onKey("return", true)
+assert(requests == 2 and buttons[1].text == "notices")
+assert(rows[3].text == "mon (today) · 08:00 – 20:00")
+raw.enforce, raw.dailyMinutes, snapshot.dailyMinutes = true, 60, 60
+noctalia.state.set("status", remaining(0))
+assert(rows[#rows].text == "requested")
+assert(rows[#rows - 1].text == "balance · exhausted")
+onKey("space", false)
+onKey("return", true, true)
+onClose()
+onKey("return", true)
+assert(requests == 2)
+onOpen()
+assert(buttons[1].text == "Enter · notices")
+onClose()
+print("A8 keyboard simulations passed")
