@@ -71,6 +71,8 @@ nix flake check
 nix build
 ~~~
 
+Consulte o [roteiro KVM](docs/KVM.md) para verificar o host e preparar VMs descartáveis NixOS e Arch Linux.
+
 Para executar o ensaio gráfico de NixOS, use `nix build .#vm-test` em um host com virtualização. Ele inicia uma VM com Sway, Noctalia e o serviço, abre o painel de uma conta fictícia e procura o dia da semana por OCR. A política da VM é apenas informativa.
 
 Em VM Arch descartável, use a instalação e a política de exemplo acima. Em uma sessão Wayland em inglês com suporte a grim, sem outra instância de Noctalia e com Tesseract em inglês, execute `tests/arch-session.sh` como UID 1000. O teste gera uma captura local em tests/schedule.png. Use somente dados sintéticos.

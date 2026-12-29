@@ -38,6 +38,19 @@
             '';
             meta.license = pkgs.lib.licenses.mit;
           };
+        } // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          arch-qemu = pkgs.qemu;
+          arch-media = pkgs.runCommand "noctalia-tests.iso" {
+            nativeBuildInputs = [ pkgs.xorriso ];
+          } ''
+            cd ${self}
+            mkdir -p "$TMPDIR/project"/{plugin/translations,backend,examples,tests}
+            cp --parents LICENSE PKGBUILD plugin/{plugin.toml,model.luau,panel.luau,service.luau,widget.luau} \
+              plugin/translations/{en,pt-BR}.json backend/{monitor.py,noctalia-parental-controls.service} \
+              examples/1000.json tests/{arch-session.sh,desktop.toml,test.lua,test_monitor.py} "$TMPDIR/project"
+            xorriso -as mkisofs -r --modification-date=2000010100000000 --set_all_file_dates 2000010100000000 \
+              -V NOCTALIA -o "$out" "$TMPDIR/project"
+          '';
         });
       checks = forSystems (system: {
         plugin = self.packages.${system}.default;

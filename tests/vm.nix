@@ -1,6 +1,7 @@
 { pkgs, self }:
 pkgs.testers.runNixOSTest {
   name = "noctalia-parental-controls";
+  enableOCR = true;
   nodes.machine = {
     imports = [ self.nixosModules.default ];
     users.users.alice = {
@@ -32,7 +33,7 @@ pkgs.testers.runNixOSTest {
         mkdir -p ~/.config/{sway,noctalia}
         sed 's|@PLUGINS@|/run/current-system/sw/share/noctalia/plugins|' \
           ${./desktop.toml} > ~/.config/noctalia/config.toml
-        echo 'exec systemd-run --user --unit=test-shell --setenv=WAYLAND_DISPLAY --setenv=XDG_CURRENT_DESKTOP /run/current-system/sw/bin/noctalia' > ~/.config/sway/config
+        echo 'exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemd-run --user --unit=test-shell /run/current-system/sw/bin/noctalia' > ~/.config/sway/config
         exec sway
       fi
     '';

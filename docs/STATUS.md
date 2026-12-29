@@ -13,9 +13,9 @@
 |---|---|---|
 | P0 | [Contrato e compatibilidade](COMPATIBILITY.md) | Esquema de agenda local v1 definido para o protótipo |
 | P1 | Widget, painel, agenda semanal, testes sintéticos | Aprovado em segunda revisão independente, aceite humano pendente |
-| P2 | Integração gráfica em VMs NixOS e Arch Linux | Ensaios preparados, execução pendente |
+| P2 | Integração gráfica em VMs NixOS e Arch Linux | Ensaio NixOS aprovado em x86_64, boot Arch validado e sessão Arch pendente |
 | P3 | Administração própria, aplicação de horários e medição de cota fora do shell | Implementação experimental |
-| P4 | Flake NixOS e PKGBUILD Arch Linux | Receitas implementadas, builds completos pendentes |
+| P4 | Flake NixOS e PKGBUILD Arch Linux | Build Nix x86_64 concluído, makepkg em Arch limpo pendente |
 | P5 | Aplicativos, filtro de rede e gestão de histórico opcional | Planejada |
 
 A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínimas permanecem provisórios. A política por UID e a granularidade de uma janela por dia são escolhas da implementação experimental, sujeitas ao aceite humano.
@@ -25,12 +25,12 @@ A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínima
 - Lua 5.2.4, 5.4.9 e 5.5.1 e lint do Noctalia 5.8.0. Primeira revisão independente verificou também as 10.080 combinações de dia e minuto da semana para uma janela de teste.
 - Nix flake check com --no-build e --all-systems passou para x86_64-linux e aarch64-linux em store temporário, substituindo a origem remota pelo nixpkgs local com o mesmo narHash do lock. Avaliação NixOS gerou as políticas de duas contas, rejeitou uma janela invertida e confirmou o diretório de plugins em pathsToLink.
 - Arch Linux com execução de prepare, check e package em diretório temporário. A árvore de plugin instalada coincidiu com a original e passou no lint.
-- Pendentes a compilação Nix, o makepkg em Arch limpo e ensaios gráficos nas duas VMs. A sandbox impede acesso ao daemon Nix. O build em store temporário falhou ao baixar o código do Bash por indisponibilidade de DNS. makepkg e KVM não estão disponíveis.
+- Na primeira verificação ficaram pendentes a compilação Nix, o makepkg em Arch limpo e ensaios gráficos nas duas VMs. A sandbox impediu acesso ao daemon Nix. O build em store temporário falhou ao baixar o código do Bash por indisponibilidade de DNS. makepkg e KVM não estão disponíveis.
 - Revisão inicial pediu teste de duas contas válidas e instruções de acesso pelo teclado. Ambos resolvidos na segunda rodada, sem achados retirados ou disputas encaminhadas ao árbitro.
 
 ## Versão experimental 0.2
 
-- P2 · Configuração gráfica validada pelo Noctalia. Teste NixOS com Sway e OCR e roteiro executável para sessão Arch. A avaliação das derivações das VMs passou em x86_64-linux e aarch64-linux. A execução real requer ambientes de teste ainda indisponíveis.
+- P2 · Configuração gráfica validada pelo Noctalia. Teste NixOS com Sway e OCR e roteiro executável para sessão Arch. A avaliação das derivações das VMs passou em x86_64-linux e aarch64-linux. A execução posterior está registrada em Ambiente KVM.
 - P3 · Monitor local opcional com solicitações de bloqueio e cota diária. A administração é declarativa. A interface gráfica administrativa e a confirmação do bloqueio real permanecem pendentes.
 - Revisão independente da versão 0.2 aprovada na segunda rodada. Resolvidos os três achados sobre falhas parciais entre sessões, continuidade do monitor no teste de reinício e metadados do PKGBUILD. Nenhum item retirado ou encaminhado à arbitragem.
 - Sete testes Python, simulações em Lua 5.2, 5.4 e 5.5, lint Noctalia, validação da configuração de ensaio, funções do PKGBUILD em diretório temporário e avaliação Nix sem build passaram. Os testes simulados não demonstram que a tela foi bloqueada pelo compositor.
@@ -41,3 +41,18 @@ A coordenação atualiza este arquivo a cada etapa. O nome e as versões mínima
 - Primeira revisão independente aprovada sem achados, retiradas ou divergências. Aceite humano pendente.
 - Passaram as simulações em Lua 5.2.4, 5.4.9 e 5.5.1, sete testes Python, lint Noctalia 5.8.0 e conferência das chaves de tradução. A revisão também simulou amostras de 20 e 21 segundos, cota divergente e suspensão em cópia descartável.
 - Pendentes os ensaios gráficos em VM com teclado e escala de 200%. O contrato atual não informa se há histórico opcional ligado ou desligado.
+
+## Bateria de testes · 796a844
+
+- Passaram os sete testes em Python 3.14.11 e as simulações em Lua 5.2.4, 5.4.9 e 5.5.1, incluindo A7 parcial. As 33 chaves coincidem nos dois idiomas. Noctalia 5.8.0 validou a configuração de ensaio e o lint passou na origem e nas duas árvores empacotadas.
+- Com acesso ao daemon, Nix 2.35.6+1 concluiu `nix flake check` e `nix build` em x86_64-linux. Conferidos a licença e os caminhos de id, loginctl e Python. A avaliação sem build passou nas duas arquiteturas, incluindo as derivações de VM.
+- As funções prepare, check e package do PKGBUILD passaram em diretório temporário. A árvore do plugin coincidiu com a original. Na sandbox, sem makepkg ou /dev/kvm, ficaram pendentes o build em Arch limpo e os ensaios gráficos nas duas VMs.
+
+## Ambiente KVM
+
+- Desenvolvimento do lançador e da mídia Arch, com ajustes no ambiente Wayland e no driver OCR de NixOS. Revisão independente iniciada.
+- Primeira revisão pediu inclusão explícita do Python na VM Arch antes do ensaio sem rede. Roteiro corrigido e encaminhado à segunda revisão.
+- Segunda revisão aprovada, sem achados retirados ou arbitragem. Aceite humano pendente. [Roteiro e requisitos](KVM.md).
+- O host x86_64 expõe KVM API 12 fora da sandbox. A criação de VM passou. Nix flake check passou no host e na avaliação sem build das duas arquiteturas.
+- NixOS em KVM, A4 parcial aprovado. Após corrigir o ambiente do IPC e habilitar Tesseract, o OCR encontrou Monday antes e depois do reinício do Noctalia 5.8.0. O monitor manteve o PID. A agenda é informativa e o teste não comprova bloqueio. A primeira leitura levou 74 dos 90 segundos disponíveis.
+- Arch Linux 2026.12.01 com SHA-256 conferido, QEMU 11.1.2 e KVM ativo. Boot até o console de instalação confirmado. Em ensaio separado com disco vazio, a mídia do projeto foi montada pelo QEMU para leitura e o SHA-256 da base permaneceu intacto. Faltam instalar a base Arch, executar makepkg em chroot limpo e validar a sessão gráfica.
